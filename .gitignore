@@ -1,3 +1,4 @@
 CV/project/node_modules/
 CV/project/dist/
-
+CV/project/.dev.vars*
+CV/project/.env*

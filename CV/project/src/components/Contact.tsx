@@ -1,22 +1,44 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { Send, Mail, MessageSquare, MapPin, Phone, User, Loader2, CheckCircle2 } from 'lucide-react';
+import { Send, Mail, MessageSquare, MapPin, Phone, User, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Section, SectionHeading } from './Section';
 import { personalInfo, socialLinks } from '@/data/portfolio';
 
 export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('sending');
-    // Placeholder for future Resend/Supabase integration
-    setTimeout(() => {
+    setErrorMessage('');
+
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          company: formData.get('company') ?? '',
+        }),
+      });
+
+      const result = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        throw new Error(result.error ?? 'No pudimos enviar el mensaje.');
+      }
+
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 4000);
-    }, 1500);
+    } catch (error) {
+      setStatus('error');
+      setErrorMessage(error instanceof Error ? error.message : 'No pudimos enviar el mensaje.');
+    }
   };
 
   return (
@@ -105,6 +127,8 @@ export function Contact() {
               <input
                 type="text"
                 required
+                minLength={2}
+                maxLength={100}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Tu nombre"
@@ -121,6 +145,7 @@ export function Contact() {
               <input
                 type="email"
                 required
+                maxLength={254}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="tu@correo.com"
@@ -136,12 +161,19 @@ export function Contact() {
               </label>
               <textarea
                 required
+                minLength={10}
+                maxLength={5000}
                 rows={5}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Cuéntame sobre tu proyecto..."
                 className="w-full px-4 py-3 rounded-xl bg-neutral-800/60 border border-neutral-700/60 text-white placeholder-neutral-600 font-sans transition-all duration-300 focus:outline-none focus:border-primary-500/50 focus:bg-neutral-800 resize-none"
               />
+            </div>
+
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="company">Empresa</label>
+              <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             {/* Submit */}
@@ -168,10 +200,21 @@ export function Contact() {
                   ¡Mensaje enviado!
                 </>
               )}
+              {status === 'error' && (
+                <>
+                  <AlertCircle className="w-4 h-4" />
+                  Reintentar envío
+                </>
+              )}
             </button>
 
+            {status === 'error' && (
+              <p role="alert" className="text-sm text-red-400 text-center">
+                {errorMessage}
+              </p>
+            )}
             <p className="text-xs text-neutral-600 text-center font-mono">
-              // El formulario está listo para integrarse con Resend y Supabase
+              // Responderé a tu correo lo antes posible
             </p>
           </form>
         </motion.div>
