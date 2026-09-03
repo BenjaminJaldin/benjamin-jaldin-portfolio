@@ -18,7 +18,6 @@ export const personalInfo = {
   email: 'ordoizabenjamin@gmail.com',
   phone: '+56 9 3417 9749',
   cvPath: '/assets/CV_Benjamin_Jaldin_Ordoiza.pdf',
-  certificatePath: '/assets/certificado.png',
 };
 
 export const aboutCards = [
@@ -176,22 +175,6 @@ export const education: EducationItem[] = [
   },
 ];
 
-export interface Certificate {
-  title: string;
-  subtitle: string;
-  institution: string;
-  imagePath: string;
-}
-
-export const certificates: Certificate[] = [
-  {
-    title: 'Certificado Profesional',
-    subtitle: 'Ingeniero Informático',
-    institution: 'Universidad Santo Tomás',
-    imagePath: '/assets/certificado.png',
-  },
-];
-
 export const navLinks = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Sobre mí', href: '#sobre-mi' },
@@ -199,7 +182,6 @@ export const navLinks = [
   { label: 'Proyectos', href: '#proyectos' },
   { label: 'Experiencia', href: '#experiencia' },
   { label: 'Educación', href: '#educacion' },
-  { label: 'Certificados', href: '#certificados' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
