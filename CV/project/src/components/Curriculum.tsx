@@ -35,9 +35,9 @@ export function Curriculum() {
           <p className="text-primary-400 font-mono mt-1">{personalInfo.title}</p>
 
           {/* File info */}
-          <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-800/60 border border-neutral-700/60 font-mono text-sm text-neutral-400">
+          <div className="mt-6 inline-flex max-w-full items-center gap-2 rounded-lg border border-neutral-700/60 bg-neutral-800/60 px-4 py-2 font-mono text-sm text-neutral-400">
             <FileText className="w-4 h-4 text-accent-400" />
-            <span>CV_Benjamin_Jaldin_Ordoiza.pdf</span>
+            <span className="truncate">CV_Benjamin_Jaldin_Ordoiza.pdf</span>
           </div>
 
           {/* Buttons */}
@@ -46,7 +46,16 @@ export function Curriculum() {
               <Download className="w-4 h-4" />
               Descargar CV PDF
             </a>
-            <button onClick={() => setShowPdf(true)} className="btn-secondary">
+            <a
+              href={personalInfo.cvPath}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-secondary md:hidden"
+            >
+              <Eye className="w-4 h-4" />
+              Ver CV online
+            </a>
+            <button onClick={() => setShowPdf(true)} className="btn-secondary hidden md:inline-flex">
               <Eye className="w-4 h-4" />
               Ver CV online
             </button>
@@ -57,8 +66,11 @@ export function Curriculum() {
       {/* PDF Viewer Modal */}
       {showPdf && (
         <div
-          className="fixed inset-0 z-[100] bg-neutral-950/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-neutral-950 p-4 md:bg-neutral-950/90 md:backdrop-blur-md"
           onClick={() => setShowPdf(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Vista previa del currículum"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -75,6 +87,7 @@ export function Curriculum() {
               <button
                 onClick={() => setShowPdf(false)}
                 className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+                aria-label="Cerrar currículum"
               >
                 <X className="w-5 h-5" />
               </button>

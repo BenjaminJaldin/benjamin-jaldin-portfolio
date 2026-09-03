@@ -40,7 +40,7 @@ export function Navbar() {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-neutral-950/80 backdrop-blur-xl border-b border-neutral-800/60 py-3'
+            ? 'bg-neutral-950 border-b border-neutral-800/60 py-3 md:bg-neutral-950/80 md:backdrop-blur-xl'
             : 'bg-transparent py-5'
         }`}
       >
@@ -104,7 +104,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-0 left-0 right-0 z-40 lg:hidden bg-neutral-950/95 backdrop-blur-xl border-b border-neutral-800 pt-20 pb-6 px-6"
+            className="fixed top-0 left-0 right-0 z-40 bg-neutral-950 border-b border-neutral-800 pt-20 pb-6 px-6 lg:hidden md:bg-neutral-950/95 md:backdrop-blur-xl"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (

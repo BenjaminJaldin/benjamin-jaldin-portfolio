@@ -14,7 +14,7 @@ function App() {
   return (
     <div className="relative min-h-screen bg-neutral-950 text-neutral-200 overflow-x-hidden">
       {/* Ambient background glows */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+      <div className="fixed inset-0 pointer-events-none z-0 hidden md:block">
         <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary-500/5 rounded-full blur-[150px]" />
         <div className="absolute bottom-1/3 right-1/4 w-[500px] h-[500px] bg-accent-500/5 rounded-full blur-[150px]" />
       </div>

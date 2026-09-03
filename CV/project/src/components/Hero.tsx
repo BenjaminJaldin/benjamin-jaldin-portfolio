@@ -20,13 +20,13 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-16 lg:min-h-screen"
     >
       {/* Background effects */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40" />
       <div className="absolute inset-0 bg-radial-glow" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 rounded-full blur-[120px] animate-pulse-glow" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-500/10 rounded-full blur-[120px] animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
+      <div className="absolute top-1/4 left-1/4 hidden h-96 w-96 rounded-full bg-primary-500/10 blur-[120px] animate-pulse-glow md:block" />
+      <div className="absolute bottom-1/4 right-1/4 hidden h-96 w-96 rounded-full bg-accent-500/10 blur-[120px] animate-pulse-glow md:block" style={{ animationDelay: '1.5s' }} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-20 w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -85,17 +85,17 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3"
+              className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap lg:justify-start"
             >
-              <a href={personalInfo.cvPath} download className="btn-primary">
+              <a href={personalInfo.cvPath} download className="btn-primary w-full sm:w-auto">
                 <Download className="w-4 h-4" />
                 Descargar Currículum
               </a>
-              <button onClick={() => scrollTo('#proyectos')} className="btn-secondary">
+              <button onClick={() => scrollTo('#proyectos')} className="btn-secondary w-full sm:w-auto">
                 <FolderOpen className="w-4 h-4" />
                 Ver proyectos
               </button>
-              <button onClick={() => scrollTo('#contacto')} className="btn-secondary">
+              <button onClick={() => scrollTo('#contacto')} className="btn-secondary w-full sm:w-auto">
                 <Mail className="w-4 h-4" />
                 Contactarme
               </button>
@@ -208,7 +208,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-600"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-neutral-600 lg:flex"
       >
         <span className="text-xs font-mono">scroll</span>
         <motion.div
