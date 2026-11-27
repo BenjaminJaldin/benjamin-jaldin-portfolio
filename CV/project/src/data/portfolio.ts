@@ -144,6 +144,7 @@ export const projects: Project[] = [
       { change: "Consulta local con MCP", result: "Se pueden leer modelos guardados en formatos BPM, DIAG y XPDL para contrastarlos con el análisis." },
     ],
     technologies: ['BPMN', 'Bizagi Modeler', 'Python', 'MCP'],
+    image: { file: 'bizagi-bruma', alt: 'Detalle del modelo de Talleres Bruma, caso ficticio. Si Operaciones determina que el servicio es viable, Finanzas calcula las condiciones y Administración envía la cotización. En caso contrario, Administración comunica la inviabilidad.', width: 2400, height: 1240 },
   },
   {
     id: 'it-progress-hub',
