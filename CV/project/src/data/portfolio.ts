@@ -186,6 +186,7 @@ export const projects: Project[] = [
       { change: "Administración de certificados", result: "El personal autorizado puede crear registros, corregir sus datos o eliminarlos." },
     ],
     technologies: ['WordPress', 'Base de datos', 'Gestión de usuarios', 'CRUD'],
+    image: { file: 'polarizados-tarapaca', alt: 'Portada del simulador de Polarizados Tarapacá con un automóvil y el botón «Comenzar simulación».', width: 1893, height: 736 },
   },
 ];
 
