@@ -173,7 +173,7 @@ export const projects: Project[] = [
       { change: "Organización por metadatos", result: "El equipo puede localizar la información del documento desde la plataforma." },
     ],
     technologies: ['Python', 'Tesseract OCR', 'Base de datos', 'Plataforma web'],
-    image: { file: 'serviu-bizagi', alt: 'Diagrama de Bizagi de SERVIU Iquique. Muestra el escaneo, la extracción de metadatos y la revisión del registro, con una ruta para volver a escanear el documento.', width: 3376, height: 1460 },
+    image: { file: 'serviu-flujo-final', alt: 'Flujo final de digitalización en SERVIU Iquique. El encargado escanea y revisa los documentos, el jefe de informática confirma el ingreso y puede enviar un vínculo al usuario para su consulta.', width: 1286, height: 632 },
   },
   {
     id: 'polarizados-tarapaca',
