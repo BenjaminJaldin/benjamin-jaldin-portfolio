@@ -82,6 +82,31 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'NAXOS · Plataforma de gestión',
+    description: 'Plataforma para conectar compras, inventario, costos y planificación en una empresa metalmecánica. El panel de departamento reúne indicadores, reportes y soporte. El portal de clientes se validó en contingencia.',
+    technologies: ['TypeScript', 'PostgreSQL', 'Supabase', 'Cloudflare Workers'],
+  },
+  {
+    title: 'NAXOS · Web corporativa',
+    description: 'Sitio para explorar servicios de fabricación y reparación minera. Un recorrido en video acompaña el desplazamiento y permite preparar una cotización por servicio.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    title: 'Ocean Blue',
+    description: 'Tienda de demostración de pescados y mariscos con catálogo, carrito persistente y flujo de compra de prueba.',
+    technologies: ['React', 'TypeScript', 'Vinext', 'Tailwind CSS'],
+  },
+  {
+    title: 'Modelado de procesos con Bizagi',
+    description: 'Skill para diseñar procesos BPMN con roles, decisiones y excepciones. Un puente MCP local permite consultar modelos guardados en Bizagi.',
+    technologies: ['BPMN', 'Bizagi Modeler', 'Python', 'MCP'],
+  },
+  {
+    title: 'IT Progress Hub',
+    description: 'Aplicación interna para registrar proyectos, tareas, avances y evidencias, con calendario y permisos por rol.',
+    technologies: ['React', 'TypeScript', 'Supabase'],
+  },
+  {
     title: 'Automatización documental — SERVIU Iquique',
     description:
       'Desarrollo de una solución tecnológica para digitalizar documentos físicos y automatizar el procesamiento de información mediante Python y Tesseract OCR.',
@@ -186,7 +211,7 @@ export const navLinks = [
 ];
 
 export const socialLinks = {
-  github: 'https://github.com/',
+  github: 'https://github.com/BenjaminJaldin',
   linkedin: 'https://www.linkedin.com/',
   email: 'mailto:ordoizabenjamin@gmail.com',
   whatsapp: 'https://wa.me/56934179749',

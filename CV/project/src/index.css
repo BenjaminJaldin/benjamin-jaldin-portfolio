@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Editorial cover and high-contrast print controls. */
+.portfolio-cover { position:relative; padding:clamp(7rem,15vh,12rem) max(6vw,1.5rem) 3rem; background:#101421; color:#f3f4e9; border-bottom:1px solid #485061; }
+.cover-layout { max-width:72rem; margin:auto; display:grid; grid-template-columns:1.32fr 1fr; align-items:center; gap:clamp(2rem,5vw,5rem); }
+.cover-role,.cover-index { font:600 .81rem/1.5 'JetBrains Mono',monospace; color:#caff72; }
+.cover-role { letter-spacing:.09em; text-transform:uppercase; margin-bottom:1.25rem; }
+.cover-name { font-size:clamp(3rem,6vw,6.25rem); line-height:.99; font-weight:800; letter-spacing:-.069em; }
+.cover-name span { color:#caff72; }
+.cover-summary { max-width:34rem; margin:1.5rem 0; line-height:1.65; font-size:1.08rem; color:#c2c8d4; }
+.cover-actions,.cover-index,.print-caption { display:flex; align-items:center; gap:.85rem; flex-wrap:wrap; }
+.feature-print { display:block; color:#101421; border:2px solid #b8c9ef; background:#caff72; box-shadow:9px 9px 0 #4158ac; transform:rotate(1.5deg); transition:transform .22s; }
+.feature-print:hover { transform:rotate(0deg); }
+.print-art { height:clamp(15rem,24vw,23rem); position:relative; overflow:hidden; background:repeating-linear-gradient(105deg,#253891 0 8px,#334abc 9px 14px); }
+.print-mark { position:absolute; inset:12% 0 auto; text-align:center; font-size:clamp(3.4rem,6vw,6rem); font-weight:800; letter-spacing:-.08em; color:#fff; text-shadow:3px 3px #253891; }
+.print-caption { justify-content:space-between; padding:1rem 1.2rem; font-weight:750; border-top:2px solid #101421; }
+.cover-index { width:fit-content; margin:3rem auto 0; }
+.glass-card,.glass-card-hover { border-radius:.5rem; border-color:#424f65; box-shadow:4px 4px 0 #182437; }
+.btn-primary,.btn-secondary { border-radius:.35rem; font-weight:700; }
+.btn-primary { background:#caff72; color:#10211c; box-shadow:3px 3px 0 #53714a; }
+.btn-secondary { border-color:#8393ac; }
+button:focus-visible,a:focus-visible { outline:3px solid #a7dcff; outline-offset:4px; }
+nav button[aria-current="location"] { box-shadow:inset 0 -2px #caff72; }
+#naxos { scroll-margin-top:5rem; }
+@media(max-width:800px) {
+  .cover-layout { grid-template-columns:1fr; gap:2rem; }
+  .print-art { height:11rem; }
+  .feature-print { width:min(100%,32rem); transform:none; }
+  .cover-index { margin-top:2rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .cover-name { animation:cover-enter .5s ease-out both; }
+  @keyframes cover-enter { from { opacity:0; transform:translateY(.4em); } }
+}
+
+
 @layer base {
   html {
     scroll-behavior: smooth;

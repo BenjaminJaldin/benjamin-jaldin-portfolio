@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Check, User } from 'lucide-react';
 import { Section, SectionHeading } from './Section';
-import { aboutCards, aboutText } from '@/data/portfolio';
+import { aboutCards, aboutText, projects } from '@/data/portfolio';
 
 export function About() {
   return (
@@ -34,7 +34,7 @@ export function About() {
                 <div className="text-xs text-neutral-500 mt-1">Años de experiencia</div>
               </div>
               <div>
-                <div className="text-2xl font-bold gradient-text">2+</div>
+                <div className="text-2xl font-bold gradient-text">{projects.length}</div>
                 <div className="text-xs text-neutral-500 mt-1">Proyectos clave</div>
               </div>
               <div>

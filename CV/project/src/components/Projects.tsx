@@ -9,17 +9,17 @@ export function Projects() {
       <SectionHeading
         eyebrow="// proyectos"
         title="Proyectos Destacados"
-        subtitle="Soluciones tecnológicas reales construidas con impacto medible"
       />
 
       <div className="grid gap-8">
         {projects.map((project, i) => (
           <motion.div
             key={project.title}
+            id={i === 0 ? 'naxos' : undefined}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, delay: i * 0.15 }}
+            transition={{ duration: 0.4 }}
             className="glass-card overflow-hidden group"
           >
             {/* Header bar */}

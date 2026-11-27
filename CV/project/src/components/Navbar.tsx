@@ -63,6 +63,7 @@ export function Navbar() {
             {navLinks.map((link) => (
               <button
                 key={link.href}
+                aria-current={activeSection === link.href ? 'location' : undefined}
                 onClick={() => handleNavClick(link.href)}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                   activeSection === link.href
@@ -88,7 +89,9 @@ export function Navbar() {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-800/50 transition-colors"
-              aria-label="Menu"
+              aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileOpen}
+              aria-controls={mobileOpen ? 'menu-movil' : undefined}
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -100,11 +103,12 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="menu-movil"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed top-0 left-0 right-0 z-40 bg-neutral-950 border-b border-neutral-800 pt-20 pb-6 px-6 lg:hidden md:bg-neutral-950/95 md:backdrop-blur-xl"
+            className="fixed top-0 left-0 right-0 z-40 max-h-[100dvh] overflow-y-auto bg-neutral-950 border-b border-neutral-800 pt-20 pb-6 px-6 lg:hidden md:bg-neutral-950/95 md:backdrop-blur-xl"
           >
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
