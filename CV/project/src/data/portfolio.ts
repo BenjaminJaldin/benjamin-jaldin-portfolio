@@ -158,6 +158,7 @@ export const projects: Project[] = [
       { change: "Permisos por rol", result: "El acceso a la información se ajusta a las responsabilidades de cada usuario." },
     ],
     technologies: ['React', 'TypeScript', 'Supabase'],
+    image: { file: 'it-progress-hub', alt: 'Tablero Kanban de IT Progress Hub con tareas de demostración en las columnas Por hacer, En progreso y Hecho.', width: 1536, height: 900 },
   },
   {
     id: 'serviu',
