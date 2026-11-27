@@ -132,21 +132,6 @@ export const projects: Project[] = [
     image: { file: 'ocean-blue', alt: 'Portada de Ocean Blue con pescados y mariscos sobre hielo, botones de compra y acceso al carrito.', width: 1898, height: 863 },
   },
   {
-    id: 'bizagi',
-    category: 'Modelado de procesos',
-    title: 'Modelado de procesos con Bizagi',
-    description: 'Desarrollé una skill para convertir la descripción de un proceso empresarial en un modelo BPMN. El análisis identifica quién interviene, qué decisiones cambian el recorrido y cómo se resuelven las excepciones.',
-    problem: "Al describir un proceso en texto, pueden quedar ambiguos los responsables, los traspasos entre áreas y las excepciones.",
-    solution: "Desarrollé una skill para traducir ese contexto a BPMN y consultar los modelos guardados en Bizagi.",
-    improvements: [
-      { change: "Actores y responsabilidades", result: "El diagrama identifica quién ejecuta cada actividad y en qué punto interviene otra área." },
-      { change: "Decisiones y excepciones", result: "Las rutas alternativas quedan explícitas para revisar qué ocurre cuando una solicitud requiere otro tratamiento." },
-      { change: "Consulta local con MCP", result: "Se pueden leer modelos guardados en formatos BPM, DIAG y XPDL para contrastarlos con el análisis." },
-    ],
-    technologies: ['BPMN', 'Bizagi Modeler', 'Python', 'MCP'],
-    image: { file: 'bizagi-bruma', alt: 'Detalle del modelo de Talleres Bruma, caso ficticio. Si Operaciones determina que el servicio es viable, Finanzas calcula las condiciones y Administración envía la cotización. En caso contrario, Administración comunica la inviabilidad.', width: 2400, height: 1240 },
-  },
-  {
     id: 'it-progress-hub',
     category: 'Aplicación interna',
     title: 'IT Progress Hub',
@@ -190,6 +175,20 @@ export const projects: Project[] = [
     ],
     technologies: ['WordPress', 'Base de datos', 'Gestión de usuarios', 'CRUD'],
     image: { file: 'polarizados-tarapaca', alt: 'Portada del simulador de Polarizados Tarapacá con un automóvil y el botón «Comenzar simulación».', width: 1893, height: 736 },
+  },
+  {
+    id: 'bizagi',
+    category: 'Modelado de procesos',
+    title: 'Modelado de procesos con Bizagi',
+    description: 'Desarrollé una skill para convertir la descripción de un proceso empresarial en un modelo BPMN. El análisis identifica quién interviene, qué decisiones cambian el recorrido y cómo se resuelven las excepciones.',
+    problem: "Al describir un proceso en texto, pueden quedar ambiguos los responsables, los traspasos entre áreas y las excepciones.",
+    solution: "Desarrollé una skill para traducir ese contexto a BPMN y consultar los modelos guardados en Bizagi.",
+    improvements: [
+      { change: "Actores y responsabilidades", result: "El diagrama identifica quién ejecuta cada actividad y en qué punto interviene otra área." },
+      { change: "Decisiones y excepciones", result: "Las rutas alternativas quedan explícitas para revisar qué ocurre cuando una solicitud requiere otro tratamiento." },
+      { change: "Consulta local con MCP", result: "Se pueden leer modelos guardados en formatos BPM, DIAG y XPDL para contrastarlos con el análisis." },
+    ],
+    technologies: ['BPMN', 'Bizagi Modeler', 'Python', 'MCP'],
   },
 ];
 
