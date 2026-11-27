@@ -198,6 +198,16 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
+    year: '2026',
+    title: 'Desarrollo e integración de sistemas — NAXOS',
+    description: 'Desarrollé la plataforma de gestión interna y el sitio web corporativo de la maestranza.',
+    points: [
+      'Integré el registro de horas y costos con la generación de cotizaciones en PDF.',
+      'Conecté compras e inventario e incorporé cartas Gantt para el seguimiento de proyectos.',
+      'Desarrollé el recorrido virtual de la maestranza y la solicitud de evaluación por servicio en el sitio corporativo.',
+    ],
+  },
+  {
     year: '2025',
     title: 'Práctica Profesional — SERVIU Iquique',
     description:
