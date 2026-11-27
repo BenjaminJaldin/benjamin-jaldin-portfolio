@@ -71,67 +71,119 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export interface Project {
+  id: string;
   title: string;
+  category: string;
   description: string;
-  problem?: string;
-  solution?: string;
-  features?: string[];
+  problem: string;
+  solution: string;
+  improvements: { change: string; result: string }[];
   technologies: string[];
-  results?: string[];
+  image?: { file: string; alt: string; width: number; height: number };
 }
 
 export const projects: Project[] = [
   {
+    id: 'naxos',
+    category: 'Gestión empresarial · 2026',
     title: 'NAXOS · Plataforma de gestión',
-    description: 'Plataforma para conectar compras, inventario, costos y planificación en una empresa metalmecánica. El panel de departamento reúne indicadores, reportes y soporte. El portal de clientes se validó en contingencia.',
-    technologies: ['TypeScript', 'PostgreSQL', 'Supabase', 'Cloudflare Workers'],
+    description: 'En una maestranza, cotizar un trabajo y llevarlo a producción exige coordinar compras, bodega y planificación. Desarrollé e integré los módulos que permiten a estas áreas seguir un mismo proyecto.',
+    problem: "NAXOS no contaba con una plataforma interna para coordinar el trabajo comercial, las compras, la bodega y la planificación.",
+    solution: "Desarrollé una plataforma compartida para seguir un proyecto desde la cotización hasta la ejecución, con herramientas para cada área.",
+    improvements: [
+      { change: "Horas hombre, costos y cotizaciones", result: "El equipo comercial puede calcular el costo de un trabajo y generar su cotización en PDF con los valores registrados." },
+      { change: "Compras, proveedores e inventario", result: "Bodega puede consultar existencias de materiales y EPP al preparar una compra y recuperar los datos de contacto del proveedor." },
+      { change: "Cartas Gantt e indicadores", result: "Planificación puede comparar fechas con avances y el panel permite filtrar reportes por área." },
+      { change: "Soporte y guías del sistema", result: "Los usuarios pueden reportar incidencias en el chat y consultar las guías mediante un asistente de IA." },
+      { change: "Autenticación, auditoría y reintentos", result: "El doble factor protege el acceso, la auditoría permite rastrear acciones y los reintentos evitan duplicar operaciones." },
+      { change: "Portal de clientes", result: "En las pruebas de contingencia, cada cliente pudo consultar solo sus proyectos asignados. La publicación productiva del portal está pendiente." },
+    ],
+    technologies: ['React', 'TypeScript', 'TanStack Start', 'PostgreSQL', 'Supabase', 'Cloudflare Workers', 'Workers AI', 'Playwright'],
+    image: { file: 'naxos-gestion', alt: 'Pantalla de acceso a la plataforma interna de NAXOS con la faena minera de fondo.', width: 1900, height: 869 },
   },
   {
+    id: 'naxos-web',
+    category: 'Sitio corporativo · 2026',
     title: 'NAXOS · Web corporativa',
-    description: 'Sitio para explorar servicios de fabricación y reparación minera. Un recorrido en video acompaña el desplazamiento y permite preparar una cotización por servicio.',
+    description: 'Diseñé el recorrido web de la maestranza NAXOS en Pozo Almonte. Quien necesita reparar una tolva o un balde puede conocer las instalaciones, explorar los servicios y solicitar una evaluación para su equipo.',
+    problem: "Antes de pedir una evaluación, el cliente necesita saber qué componentes repara la maestranza y qué instalaciones tiene para hacerlo.",
+    solution: "Diseñé un sitio que conecta la presentación de servicios con un recorrido de la planta y una solicitud de evaluación.",
+    improvements: [
+      { change: "Servicios, instalaciones y trabajos", result: "Un visitante puede contrastar su necesidad de fabricación o reparación con los trabajos que presenta NAXOS." },
+      { change: "Recorrido controlado por desplazamiento", result: "El visitante puede explorar la entrada, el trabajo en tolva y las instalaciones a su ritmo." },
+      { change: "Simulador y solicitud de evaluación", result: "El cliente puede elegir el servicio que necesita y usar esa selección para preparar la solicitud." },
+    ],
     technologies: ['HTML', 'CSS', 'JavaScript'],
+    image: { file: 'naxos-web', alt: 'Portada del sitio corporativo de NAXOS con la fachada de la maestranza y el acceso para solicitar una evaluación.', width: 1896, height: 865 },
   },
   {
+    id: 'ocean-blue',
+    category: 'Comercio electrónico · 2026',
     title: 'Ocean Blue',
-    description: 'Tienda de demostración de pescados y mariscos con catálogo, carrito persistente y flujo de compra de prueba.',
+    description: 'Construí una tienda de demostración de pescados y mariscos. El recorrido parte de una portada centrada en el producto y continúa hasta un carrito que conserva la selección al volver a la tienda.',
+    problem: "El comprador necesita explorar el catálogo y poder retomar su selección si sale de la tienda.",
+    solution: "Construí una tienda de demostración con catálogo, carrito persistente y un flujo de compra de prueba.",
+    improvements: [
+      { change: "Accesos al catálogo", result: "Desde la portada se puede pasar directamente a explorar pescados y mariscos." },
+      { change: "Carrito persistente", result: "Al volver a la tienda, los productos seleccionados siguen disponibles para revisar el pedido." },
+      { change: "Flujo de compra de prueba", result: "Es posible recorrer y validar los pasos de un pedido en la demostración." },
+    ],
     technologies: ['React', 'TypeScript', 'Vinext', 'Tailwind CSS'],
+    image: { file: 'ocean-blue', alt: 'Portada de Ocean Blue con pescados y mariscos sobre hielo, botones de compra y acceso al carrito.', width: 1898, height: 863 },
   },
   {
+    id: 'bizagi',
+    category: 'Modelado de procesos',
     title: 'Modelado de procesos con Bizagi',
-    description: 'Skill para diseñar procesos BPMN con roles, decisiones y excepciones. Un puente MCP local permite consultar modelos guardados en Bizagi.',
+    description: 'Desarrollé una skill para convertir la descripción de un proceso empresarial en un modelo BPMN. El análisis identifica quién interviene, qué decisiones cambian el recorrido y cómo se resuelven las excepciones.',
+    problem: "Al describir un proceso en texto, pueden quedar ambiguos los responsables, los traspasos entre áreas y las excepciones.",
+    solution: "Desarrollé una skill para traducir ese contexto a BPMN y consultar los modelos guardados en Bizagi.",
+    improvements: [
+      { change: "Actores y responsabilidades", result: "El diagrama identifica quién ejecuta cada actividad y en qué punto interviene otra área." },
+      { change: "Decisiones y excepciones", result: "Las rutas alternativas quedan explícitas para revisar qué ocurre cuando una solicitud requiere otro tratamiento." },
+      { change: "Consulta local con MCP", result: "Se pueden leer modelos guardados en formatos BPM, DIAG y XPDL para contrastarlos con el análisis." },
+    ],
     technologies: ['BPMN', 'Bizagi Modeler', 'Python', 'MCP'],
   },
   {
+    id: 'it-progress-hub',
+    category: 'Aplicación interna',
     title: 'IT Progress Hub',
-    description: 'Aplicación interna para registrar proyectos, tareas, avances y evidencias, con calendario y permisos por rol.',
+    description: 'Desarrollé una aplicación para hacer seguimiento al trabajo de un equipo de TI. Cada proyecto reúne sus tareas, los avances registrados y las evidencias que respaldan lo realizado.',
+    problem: "El equipo de TI necesita relacionar las tareas con el proyecto, la fecha y la evidencia del avance.",
+    solution: "Desarrollé una aplicación interna con seguimiento por proyecto, calendario y permisos por rol.",
+    improvements: [
+      { change: "Registro de tareas y evidencias", result: "Al revisar una tarea, el equipo puede consultar el avance registrado y el respaldo del trabajo." },
+      { change: "Calendario de actividades", result: "El equipo puede ubicar las tareas por fecha además de consultarlas dentro de su proyecto." },
+      { change: "Permisos por rol", result: "El acceso a la información se ajusta a las responsabilidades de cada usuario." },
+    ],
     technologies: ['React', 'TypeScript', 'Supabase'],
   },
   {
-    title: 'Automatización documental — SERVIU Iquique',
-    description:
-      'Desarrollo de una solución tecnológica para digitalizar documentos físicos y automatizar el procesamiento de información mediante Python y Tesseract OCR.',
-    problem: 'Gestión manual de documentos físicos.',
-    solution:
-      'Sistema automatizado capaz de extraer información desde documentos escaneados y registrarla en una plataforma web.',
-    technologies: ['Python', 'Tesseract OCR', 'Base de datos', 'Plataforma web'],
-    results: [
-      'Reducción de tiempos manuales',
-      'Mejor organización documental',
-      'Mayor facilidad de búsqueda',
+    id: 'serviu',
+    category: 'Automatización documental · 2025',
+    title: 'SERVIU Iquique',
+    description: 'Durante mi práctica profesional desarrollé un flujo para pasar de documentos físicos a registros consultables en una plataforma web. El equipo podía recuperar la información de un escaneo sin transcribir cada dato.',
+    problem: "La gestión de documentos físicos exigía ingresar los datos manualmente y dificultaba su búsqueda posterior.",
+    solution: "Implementé un flujo con Python y Tesseract OCR para reconocer texto en los escaneos, extraer metadatos y registrarlos en la plataforma web.",
+    improvements: [
+      { change: "Reconocimiento de texto", result: "El OCR recupera el texto de los escaneos y reduce la transcripción manual." },
+      { change: "Registro automatizado", result: "La información extraída pasa al registro digital, lo que reduce el tiempo de ingreso." },
+      { change: "Organización por metadatos", result: "El equipo puede localizar la información del documento desde la plataforma." },
     ],
+    technologies: ['Python', 'Tesseract OCR', 'Base de datos', 'Plataforma web'],
   },
   {
-    title: 'Modificación y desarrollo web — Polarizados Tarapacá',
-    description:
-      'Trabajo realizado sobre una plataforma web existente realizando mejoras y nuevas funcionalidades.',
-    features: [
-      'Mejora sección "Simular polarizados"',
-      'Desarrollo módulo "Validar certificados"',
-      'Creación de usuario administrador',
-      'Gestión de certificados',
-      'Crear certificados',
-      'Editar certificados',
-      'Eliminar certificados',
+    id: 'polarizados-tarapaca',
+    category: 'Desarrollo web',
+    title: 'Polarizados Tarapacá',
+    description: 'Amplié la plataforma WordPress de la empresa en dos áreas que atienden a públicos distintos. Los visitantes pueden simular polarizados y validar certificados, y el personal administra los certificados desde el sitio.',
+    problem: "La plataforma existente necesitaba mejorar la simulación de polarizados e incorporar la consulta y administración de certificados.",
+    solution: "Amplié el sitio WordPress con herramientas para los visitantes y una cuenta de administración para el personal.",
+    improvements: [
+      { change: "Simulación de polarizados", result: "Los visitantes pueden explorar las opciones desde la sección de simulación mejorada." },
+      { change: "Validación de certificados", result: "El visitante puede consultar la validez de un certificado desde el sitio." },
+      { change: "Administración de certificados", result: "El personal autorizado puede crear registros, corregir sus datos o eliminarlos." },
     ],
     technologies: ['WordPress', 'Base de datos', 'Gestión de usuarios', 'CRUD'],
   },
